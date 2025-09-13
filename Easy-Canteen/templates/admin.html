@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      margin: 0;
+    }
+
+    header button {
+      background: #e74c3c;
+      border: none;
+      padding: 10px 18px;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    header button:hover {
+      background: #c0392b;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    h2,
+    h3 {
+      text-align: center;
+      margin-top: 30px;
+      color: #2c3e50;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      font-size: 15px;
+      min-width: 600px;
+    }
+
+    thead {
+      background-color: #34495e;
+      color: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tbody tr:hover {
+      background-color: #eaf4ff;
+      transition: background-color 0.3s ease;
+    }
+
+    .order-id-row td {
+      background-color: #ecf0f1;
+      font-weight: bold;
+      text-align: left;
+      padding-left: 20px;
+      color: #2c3e50;
+    }
+
+    button.action-btn {
+      margin: 20px auto;
+      display: block;
+      padding: 10px 25px;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    button.action-btn:hover {
+      background-color: #1f6391;
+    }
+
+    .highlight {
+      background-color: #ffeaa7 !important;
+    }
+
+    @media screen and (max-width: 768px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>Admin Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <main>
+    <section>
+      <h2>Customer Orders</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dish</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Ordered At</th>
+            <th>Preparation Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="order-table-body">
+          <!-- Dynamic rows go here -->
+        </tbody>
+      </table>
+      <button class="action-btn" onclick="clearOrders()">Clear All Orders</button>
+    </section>
+
+    <section>
+      <h3>Order History</h3>
+      <table id="order-history">
+        <thead>
+          <tr>
+            <th>Dish</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Ordered At</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="history-table-body">
+          <!-- Dynamic rows go here -->
+        </tbody>
+      </table>
+      <button class="action-btn" onclick="clearOrders1()">Clear Order History</button>
+    </section>
+  </main>
+
+  <script>
+    function logout() {
+      alert("Logging out...");
+      window.location.href = "/logout"; // Adjust route as needed
+    }
+
+    function clearOrders() {
+      const tbody = document.getElementById("order-table-body");
+      tbody.innerHTML = "";
+      alert("All current orders cleared.");
+    }
+
+    function clearOrders1() {
+      const tbody = document.getElementById("history-table-body");
+      tbody.innerHTML = "";
+      alert("Order history cleared.");
+    }
+
+    window.onload = function () {
+      const orders = [
+        { dish: "Paneer Tikka", qty: 2, price: "₹400", time: "10:30 AM", prep: "20 mins", status: "Preparing" },
+        { dish: "Masala Dosa", qty: 1, price: "₹150", time: "10:45 AM", prep: "15 mins", status: "Ready" }
+      ];
+      const history = [
+        { dish: "Chole Bhature", qty: 1, price: "₹120", time: "9:00 AM", status: "Delivered" },
+        { dish: "Veg Biryani", qty: 2, price: "₹300", time: "9:30 AM", status: "Delivered" }
+      ];
+
+      const orderBody = document.getElementById("order-table-body");
+      orders.forEach(o => {
+        const row = `<tr>
+          <td>${o.dish}</td>
+          <td>${o.qty}</td>
+          <td>${o.price}</td>
+          <td>${o.time}</td>
+          <td>${o.prep}</td>
+          <td>${o.status}</td>
+        </tr>`;
+        orderBody.innerHTML += row;
+      });
+
+      const historyBody = document.getElementById("history-table-body");
+      history.forEach(h => {
+        const row = `<tr>
+          <td>${h.dish}</td>
+          <td>${h.qty}</td>
+          <td>${h.price}</td>
+          <td>${h.time}</td>
+          <td>${h.status}</td>
+        </tr>`;
+        historyBody.innerHTML += row;
+      });
+    };
+  </script>
+</body>
+
+</html>
